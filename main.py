@@ -11,13 +11,9 @@ def showOptions():
 def askChoice():
     choice = input("Your choice: ")
 
-    if choice.isnumeric():
-        try:
-            return int(choice)
-        except ValueError:
-            print("Unknown option!")
-            return -1
-    else:
+    try:
+        return int(choice)
+    except ValueError:
         print("Unknown option!")
         return -1
 
@@ -29,7 +25,6 @@ def main():
 
     while True:
         showOptions()
-
         choice = askChoice()
 
         if choice == 1:
@@ -47,13 +42,16 @@ def main():
             print("Exiting program.")
             break
 
-        elif choice != -1:
+        elif choice == -1:
+            pass
+
+        else:
             print("Unknown option!")
 
         print()
 
-    print("\nProgram ending.")
+    print("Program ending.")
 
 
-if __name__ == "__main__":
-    main()
+# Required for the supplied teacher test file:
+main()
